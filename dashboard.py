@@ -5010,6 +5010,10 @@ def main():
                     i.age_year,
                     i.age_month,
                     i.age_days,
+                    i.day_birth,
+                    i.month_birth,
+                    i.year_birth,
+                    i.est_age_days AS calc_age,
                     i.est_age_years,
                     i.est_age_month,
                     i.est_age_days,
@@ -5175,6 +5179,22 @@ def main():
                             "indiv_line_num": st.column_config.NumberColumn(
                                 "Line Number",
                                 help="Individual line number in household"
+                            ),
+                            "day_birth": st.column_config.NumberColumn(
+                                "Day of Birth",
+                                help="Day of birth"
+                            ),
+                            "month_birth": st.column_config.NumberColumn(
+                                "Month of Birth",
+                                help="Month of birth"
+                            ),
+                            "year_birth": st.column_config.NumberColumn(
+                                "Year of Birth",
+                                help="Year of birth"
+                            ),
+                            "calc_age": st.column_config.NumberColumn(
+                                "Calc Age (Days)",
+                                help="Calculated age in days"
                             ),
                             "sex": st.column_config.TextColumn(
                                 "Sex",
