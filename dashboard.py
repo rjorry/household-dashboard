@@ -5071,6 +5071,7 @@ def main():
                 WHERE h.agree_yes = 1
                 AND h.pro_name = %s
                 AND h.four_1_1 <> 3
+                AND (i.year_birth IS NULL OR i.year_birth::text IN ('888', '999'))
                 AND (
                     -- Only show problematic records
                     (
@@ -5367,6 +5368,9 @@ def main():
                 WHERE h.agree_yes = 1
                 AND h.pro_name = %s
                 AND h.four_1_1 <> 3
+
+                -- Exclude records with a valid birth year
+                AND (i.year_birth IS NULL OR i.year_birth::text IN ('888', '999'))
 
                 -- Exclude blank names
                 AND TRIM(COALESCE(i.indiv_fname, '')) <> ''
