@@ -3714,7 +3714,9 @@ def main():
                                     gps_df['hh_gps_longitude'].mean()], zoom_start=11)
             for _, r in gps_df.iterrows():
                 folium.Marker([r['hh_gps_latitude'], r['hh_gps_longitude']],
-                              popup=f"HH: {r['key']}").add_to(m)
+                              popup=(f"Location: {r['location_name']}<br>"
+                                     f"Dwelling: {r['dwelling_number']}<br>"
+                                     f"HH: {r['key']}")).add_to(m)
             st_folium(m, width=1000, height=600)
         else:
             st.info("No GPS coordinates available.")
